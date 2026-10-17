@@ -22,8 +22,23 @@ Your own skins go in `~/.local/share/coole/skins/`; the format is in
 with true colours sets `truecolors=true` in its `[skin]` section, one with 256
 colours `256colors=true`. A skin also draws the scrollbars of the windows and
 the marks of the [build](Build) and of the [debugger](Debugger) in the gutter.
-The colours of the code come from the [syntax rules](Syntax-highlighting),
-not from the skin.
+The skin colors the code too, in a section of its own:
+
+```ini
+[syntax]
+    comment = gray
+    keyword = yellow
+    keyword.control = brightmagenta
+    string = green
+    string constant.character.escape = white;red
+```
+
+A key is a kind of text, as the [syntax rules](Syntax-highlighting) name it;
+the longest one the skin names wins, and what it does not name keeps the
+colors of mcedit. gruvbox256, nord256, catppuccin256, catppuccin-latte256,
+kanagawa256, rose-pine256, everforest256 and tokyo-night-16M color the code
+as their themes do, and a change of skin in Options > Appearance repaints the
+open files at once.
 
 ## Keys
 

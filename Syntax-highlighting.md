@@ -24,6 +24,26 @@ to the rules of another language:
   in a string of an attribute or in a script, and HTML reads the rest as if
   they were not there.
 
+## Kinds of text, colors from the skin
+
+A rule does not say what color its text is, but what the text is:
+
+```
+keyword whole if KEYWORD_CONTROL
+context " " STRING_QUOTED_DOUBLE
+    keyword \\" CONSTANT_CHARACTER_ESCAPE
+```
+
+The token is read as a scope, `keyword.control`, a kind of `keyword`, the
+names Sublime Text and TextMate use. The colors come from the
+[skin](Skins-and-keys), so one skin colors the editor and the code together,
+and the same kind of text looks the same in every language. A skin that names
+no colors keeps those of mcedit. The tokens the installed files use are
+listed, with their classic colors, in `README.txt` of the syntax directory.
+
+Rules that name colors, `yellow` or `rgb345`, keep working, and your own
+files may keep them.
+
 ## Your own rules
 
 **Options > Syntax file** opens `~/.local/share/coole/syntax/Syntax`. It is
@@ -62,9 +82,10 @@ context " " green
   closing delimiter.
 - `overlay TYPE` makes the whole syntax a layer over another one, as the
   templates above are.
-- Colours are the 16 named ones (`brightcyan`, `brown`, ...), `color16` to
-  `color255`, `rgb000` to `rgb555` and `gray0` to `gray23`, with attributes
-  `bold`, `italic`, `underline`, `reverse`, `blink`.
+- A color is a scope token (`KEYWORD_CONTROL`), or one of the 16 named
+  colors (`brightcyan`, `brown`, ...), `color16` to `color255`, `rgb000` to
+  `rgb555` and `gray0` to `gray23`, with attributes `bold`, `italic`,
+  `underline`, `reverse`, `blink`.
 
 The full reference is the *Syntax Highlighting* section of `man coole`, and
 the installed rules (`coole -f` prints where) are the best examples.
