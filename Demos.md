@@ -1,0 +1,78 @@
+# Demo recordings
+
+The animations on this wiki are recorded with
+[VHS](https://github.com/charmbracelet/vhs) from the tapes in `demos/` of
+this wiki repository
+(`git clone https://github.com/blue-panels/coole.wiki.git`). They land in
+`assets/`, next to it.
+
+## Recording
+
+VHS, ttyd and ffmpeg are needed, and a build directory of coole:
+
+```sh
+cd demos
+./record.sh                       # every tape
+./record.sh fold git              # those tapes
+COOLE_BUILD=~/src/coole/build ./record.sh
+```
+
+`COOLE_BUILD` is the meson build directory whose coole is recorded
+(`~/dev/coole-build` by default). The program runs through `meson devenv`, so
+the plugins of that build are the ones loaded, not installed ones.
+
+Every tape gets a fresh scratch directory, `${TMPDIR:-/tmp}/coole-demos`: a
+home of its own with the settings of `demos/config/`, so your own
+configuration is never read or written, and in it `~/calc`, a copy of
+`demos/fixtures/calc` made a git repository with a short history. Some tapes
+get more: `git` a modified file and an untracked one, `build` and `debugger`
+a meson build directory.
+
+## The demo project
+
+`calc` is a calculator of expressions in reverse Polish notation in C, with a
+meson build. It is small enough to read at a glance and has what the demos
+need: functions to fold and to jump to, a header, a stack to step through
+under the debugger, a README with a table and a mermaid diagram for the
+Preview, a JSON file, an HTML page, a Smarty template and a shell script for
+the syntax highlighting, and a list of words for the macro.
+
+## Tapes
+
+| Tape | Shows |
+|---|---|
+| `overview` | The tree, an outline jump, README with its Preview, the terminal |
+| `syntax` | HTML, a Smarty template, markdown and a shell script |
+| `fold` | Alt-Shift-F on four functions, the whole file on one screen |
+| `filter` | The Filter button of the search dialog, Alt-S |
+| `undo` | A few changes and a jump back in the undo history |
+| `macros` | Ctrl-R, a macro on Alt-Z, the Macro Explorer |
+| `preview-markdown` | A row typed into a table, the mermaid diagram |
+| `preview-json` | A member added, the text broken and fixed again |
+| `project` | The tree with the outline, Alt-Shift-P by name and by symbol, Alt-Shift-A |
+| `build` | An error and a warning marked, Alt-Shift-J, a clean build |
+| `git` | Stage, commit with a message, the log |
+| `debugger` | `coole -D`, a breakpoint, the Program tab, F8 |
+| `terminal` | Ctrl-O, a command or two, hidden and shown again |
+| `skins` | Six skins over the same windows |
+
+## Keys VHS cannot send
+
+VHS has no function keys, no Home and End, and no Shift with the arrows.
+
+- coole reads `Esc` followed by a digit as a function key and `Esc` followed
+  by a letter as Alt with it, so a tape types `Escape` and then `9` for F9,
+  `Escape` and then `P` for Alt-Shift-P. `demos/config/ini` turns on
+  `old_esc_mode` with a timeout long enough for that.
+- `demos/config/keymap.ini` binds Home and End to Ctrl-W and Ctrl-T as well.
+- The box drawing of the Lua script `draw-table` needs Shift and the arrows,
+  so it has no demo.
+
+## Things to know when writing a tape
+
+- The windows of a project come back when coole starts again in it: a tape
+  that starts coole twice finds the Preview it opened the first time.
+- Alt-Shift-U, the undo history, is taken by the Lua script on Alt-U (Lua
+  keys are case-insensitive), so `undo` goes through the Edit menu.
+- `GIT_PAGER=cat` is set, so `git log` in the terminal does not stop in a
+  pager.

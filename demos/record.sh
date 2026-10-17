@@ -1,0 +1,109 @@
+#!/bin/sh
+# Record the demo GIFs of the wiki into ../assets/.
+#
+#   ./record.sh                  record every tape
+#   ./record.sh fold git         record those tapes
+#
+# COOLE_BUILD names the meson build directory of coole whose program is
+# recorded (default ~/dev/coole-build); the program runs through
+# "meson devenv", so the editor plugins of that build are the ones loaded.
+#
+# Every tape gets a fresh scratch directory: its own HOME and XDG
+# directories, so the configuration of the user is never read or written,
+# and a copy of the demo project in ~/calc of that home, made a git
+# repository with a short history.
+
+set -eu
+
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+assets=$here/../assets
+build=${COOLE_BUILD:-$HOME/dev/coole-build}
+work=${TMPDIR:-/tmp}/coole-demos
+project=$work/home/calc
+
+tapes='overview syntax fold filter undo macros preview-markdown preview-json
+project build git debugger terminal skins'
+
+[ $# -gt 0 ] && tapes=$*
+
+# The demo project as a repository: four commits, then the changes the
+# git tape shows (one file modified, one not tracked).
+make_project ()
+{
+    cp -r "$here/fixtures/calc" "$project"
+    cd "$project"
+    git init -q -b master
+    git config user.name 'Ada Lovelace'
+    git config user.email 'ada@example.org'
+    git add meson.build stack.c stack.h
+    GIT_AUTHOR_DATE='2026-10-01T10:00:00' GIT_COMMITTER_DATE='2026-10-01T10:00:00' \
+        git commit -q -m 'stack: a fixed stack of doubles'
+    git add calc.c calc.h
+    GIT_AUTHOR_DATE='2026-10-03T15:20:00' GIT_COMMITTER_DATE='2026-10-03T15:20:00' \
+        git commit -q -m 'calc: tokenize and evaluate RPN'
+    git add main.c README.md tests.json page.html ops.txt deploy.sh report.tpl
+    GIT_AUTHOR_DATE='2026-10-05T09:45:00' GIT_COMMITTER_DATE='2026-10-05T09:45:00' \
+        git commit -q -m 'main: read expressions from stdin'
+    printf 'build/\n' > .gitignore
+    git add .gitignore
+    GIT_AUTHOR_DATE='2026-10-06T18:05:00' GIT_COMMITTER_DATE='2026-10-06T18:05:00' \
+        git commit -q -m 'ignore the build directory'
+    cd - >/dev/null
+}
+
+setup_git ()
+{
+    cd "$project"
+    sed -i 's/return 0.0;/return b < 0.0 ? -1.0 : 1.0;/' calc.c
+    printf '6 7 *\n' > sample.txt
+    cd - >/dev/null
+}
+
+setup_build ()
+{
+    meson setup "$project/build" "$project" >/dev/null
+}
+
+setup_debugger ()
+{
+    meson setup --buildtype=debug "$project/build" "$project" >/dev/null
+    meson compile -C "$project/build" >/dev/null
+}
+
+mkdir -p "$assets"
+
+for tape in $tapes; do
+    if [ ! -f "$here/$tape.tape" ]; then
+        echo "$0: no such tape: $tape" >&2
+        exit 1
+    fi
+
+    rm -rf "$work"
+    mkdir -p "$work/home/.config" "$work/home/.local/share" "$work/home/.cache"
+    # A plain prompt, so the shell does not stand out in the demos.
+    printf 'PS1="\\$ "\n' > "$work/home/.bashrc"
+    cp -r "$here/config/." "$work/home/.config/coole/"
+    # VHS drives a chromium it keeps in ~/.cache/rod: share the one
+    # already downloaded instead of fetching it into every scratch home.
+    if [ -d "$HOME/.cache/rod" ]; then
+        ln -s "$HOME/.cache/rod" "$work/home/.cache/rod"
+    fi
+    cp "$here/settings.tape" "$work/home/settings.tape"
+    make_project
+    if command -v "setup_$tape" >/dev/null 2>&1; then
+        "setup_$tape"
+    fi
+
+    echo "recording $tape"
+    HOME=$work/home \
+    XDG_CONFIG_HOME=$work/home/.config \
+    XDG_DATA_HOME=$work/home/.local/share \
+    XDG_CACHE_HOME=$work/home/.cache \
+    SHELL=/bin/bash \
+    GIT_PAGER=cat \
+    TERM=xterm-256color \
+        meson devenv -C "$build" -w "$project" \
+        vhs -q -o "$assets/$tape.gif" "$here/$tape.tape"
+done
+
+rm -rf "$work"

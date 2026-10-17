@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>calc</title>
+  <style>
+    body { font-family: monospace; color: #333; }
+    .result { font-weight: bold; }
+  </style>
+</head>
+<body>
+  <input id="expr" value="2 3 +">
+  <span class="result" id="out"></span>
+  <script>
+    // evaluate the expression on every key
+    const expr = document.getElementById("expr");
+    expr.addEventListener("input", () => {
+      const stack = [];
+      for (const t of expr.value.split(/\s+/)) {
+        if (t === "+") stack.push(stack.pop() + stack.pop());
+        else stack.push(Number(t));
+      }
+      document.getElementById("out").textContent = `= ${stack.pop()}`;
+    });
+  </script>
+</body>
+</html>

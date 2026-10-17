@@ -1,0 +1,12 @@
+{
+  "suite": "calc",
+  "version": 3,
+  "cases": [
+    { "input": "2 3 +", "expect": 5, "tags": ["sum"] },
+    { "input": "10 4 -", "expect": 6, "tags": ["sub"] },
+    { "input": "6 7 *", "expect": 42, "tags": ["mul"] },
+    { "input": "1 0 /", "expect": 0, "tags": ["div", "edge"] }
+  ],
+  "options": { "timeout": 2.5, "verbose": false, "env": null },
+  "icon": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAOklEQVR4nGNgGAWjYBSMglEwCkbBKBgFo2AUjIJRMApGwSgYBaNgFIyCUTAKRsEoGAWjYBSMglEwCkbBKAAAN5gQAWkMxmYAAAAASUVORK5CYII="
+}
