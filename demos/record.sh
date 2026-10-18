@@ -25,7 +25,7 @@ work=${TMPDIR:-/tmp}/coole-demos
 project=$work/home/calc
 
 tapes='overview syntax fold filter undo macros preview-markdown preview-json
-project build git debugger terminal skins'
+project build git debugger terminal skins nested'
 
 [ $# -gt 0 ] && tapes=$*
 
@@ -44,7 +44,7 @@ make_project ()
     git add calc.c calc.h
     GIT_AUTHOR_DATE='2026-10-03T15:20:00' GIT_COMMITTER_DATE='2026-10-03T15:20:00' \
         git commit -q -m 'calc: tokenize and evaluate RPN'
-    git add main.c README.md tests.json page.html ops.txt deploy.sh report.tpl
+    git add main.c README.md NESTED.md tests.json page.html ops.txt deploy.sh report.tpl
     GIT_AUTHOR_DATE='2026-10-05T09:45:00' GIT_COMMITTER_DATE='2026-10-05T09:45:00' \
         git commit -q -m 'main: read expressions from stdin'
     printf 'build/\n' > .gitignore

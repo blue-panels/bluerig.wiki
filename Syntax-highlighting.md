@@ -24,6 +24,8 @@ to the rules of another language:
   in a string of an attribute or in a script, and HTML reads the rest as if
   they were not there.
 
+![A markdown file of many languages: awk, Python and SQL inside a shell script, CSS and JavaScript inside HTML, a Jinja2 template, C, JSON, a mermaid diagram and a diff, each in the colors of its own rules](https://raw.githubusercontent.com/wiki/blue-panels/coole/assets/nested.gif)
+
 ## Kinds of text, colors from the skin
 
 A rule does not say what color its text is, but what the text is:

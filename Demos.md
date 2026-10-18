@@ -54,6 +54,7 @@ the syntax highlighting, and a list of words for the macro.
 | `git` | Stage, commit with a message, the log |
 | `debugger` | `coole -D`, a breakpoint, the Program tab, F8 |
 | `terminal` | Ctrl-O, a command or two, hidden and shown again |
+| `nested` | A markdown file of fenced blocks, with languages inside them in turn |
 | `skins` | Six skins over the same windows |
 
 ## Keys VHS cannot send
