@@ -8,7 +8,7 @@ colour: the classic blue `default`, `gruvbox256`, `nord256`,
 `catppuccin256`, `kanagawa256`, `rose-pine256`, `tokyo-night-16M` and the
 four `seasons-*16M`, among others.
 
-![The same README and its Preview in default, gruvbox256, nord256, tokyo-night-16M, catppuccin256 and julia256](https://raw.githubusercontent.com/wiki/blue-panels/coole/assets/skins.gif)
+![calc.c in default, gruvbox256, nord256, catppuccin-latte256, tokyo-night-16M and rose-pine256: the code takes the colors of each skin](https://raw.githubusercontent.com/wiki/blue-panels/coole/assets/skins.gif)
 
 The skin is the first one named by:
 
