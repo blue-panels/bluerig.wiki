@@ -15,7 +15,8 @@ Type "l"
 Sleep 300ms
 Type "11" Enter
 Sleep 500ms
-Ctrl+T
+Escape
+Type "x"
 Enter
 Type@40ms "| `9 3 /`     |      3 | quotient             |"
 Sleep 1.5s

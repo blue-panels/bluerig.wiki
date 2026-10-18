@@ -14,9 +14,9 @@ open dialogs and full-screen views, and render files for the
 | `render-markdown` | Draws markdown in the Preview, mermaid diagrams included |
 | `render-json` | Draws JSON and JSON Lines in the Preview |
 | `render-xml` | Draws XML in the Preview |
-| `sort-selection` | **Alt-T**: sort the marked lines |
-| `format-paragraph` | **Alt-P**: format the paragraph to a width |
-| `insert-command-output` | **Alt-U**: insert the output of a shell command |
+| `sort-selection` | **Alt-t**: sort the marked lines |
+| `format-paragraph` | **Alt-p**: format the paragraph to a width |
+| `insert-command-output` | **Alt-u**: insert the output of a shell command |
 | `insert-literal` | **Ctrl-Q**: insert a key, or a code point as `U+XXXX` |
 | `insert-datetime` | Insert the date and time in a format of your choice |
 | `base64-decode` | **F11** on a block: encode or decode it as base64 |
@@ -53,7 +53,7 @@ provides=macros
 mc.macro {
     id = "hello",
     area = "editor",
-    key = "Alt-Z",
+    key = "Alt-z",
     description = "Insert a greeting",
     menu = { path = "Command", label = "Say hello" },
     action = function (ev)

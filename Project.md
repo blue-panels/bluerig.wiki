@@ -57,11 +57,11 @@ the project is used as it is.
 | Key | Does |
 |---|---|
 | **Ctrl-Enter** | Jump to the declaration of the name under the cursor |
-| **Alt-G** | Find the references to the name |
+| **Alt-g** | Find the references to the name |
 | **Alt-Minus**, **Alt-Plus** | Back and forward along the jumps, as in a browser |
-| **Alt-H** | The history of the jumps |
-| **Alt-Y** | The symbols of the file |
-| **Alt-Q** | Search a symbol of the project |
+| **Alt-h** | The history of the jumps |
+| **Alt-y** | The symbols of the file |
+| **Alt-q** | Search a symbol of the project |
 | **Alt-=** | The members of a class or a structure |
 | **Shift-Tab** | Complete the symbol before the cursor |
 

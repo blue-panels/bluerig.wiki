@@ -18,12 +18,13 @@ terminal that keeps Alt for itself.
 | **F5**, **F6**, **F8** | Copy, move, delete the block |
 | **Ctrl-Ins**, **Shift-Ins**, **Shift-Del** | Copy to, paste from, cut to the clipboard file |
 | **F7**, **F4** | Search, replace |
-| **Ctrl-U**, **Alt-R** | Undo, redo |
+| **Ctrl-U**, **Alt-r** | Undo, redo |
+| **Ctrl-T** | The undo history |
 | **Ctrl-Y**, **Ctrl-K** | Delete the line, delete to the end of the line |
-| **Alt-L**, **Alt-B** | Go to a line, go to the matching bracket |
-| **Alt-K**, **Alt-J**, **Alt-I** | Set a bookmark, go to the next one, the previous one |
+| **Alt-l**, **Alt-b** | Go to a line, go to the matching bracket |
+| **Alt-k**, **Alt-j**, **Alt-i** | Set a bookmark, go to the next one, the previous one |
 | **Alt-Tab** | Complete the word from the words of the open files |
-| **Alt-N** | Show or hide the line numbers |
+| **Alt-n** | Show or hide the line numbers |
 | **Ctrl-S** | Syntax highlighting on or off |
 | **Ctrl-N** | A new window |
 | **F10**, **Esc** | Close the window |
@@ -51,11 +52,11 @@ sets a bookmark on every line that matches. In a replacement with a regular
 expression, `\1` to `\9` stand for the groups of the match.
 
 The **Filter** button hides every line that does not match. The lines keep
-their numbers, and the gutter marks where lines are hidden. **Alt-S** lifts
+their numbers, and the gutter marks where lines are hidden. **Alt-s** lifts
 the filter and puts it back; **Alt-Shift-S** filters at once by the word
 under the cursor or by the block.
 
-![The Filter button of the search dialog keeps the lines with stack_, Alt-S lifts the filter and puts it back](https://raw.githubusercontent.com/wiki/blue-panels/coole/assets/filter.gif)
+![The Filter button of the search dialog keeps the lines with stack_, Alt-s lifts the filter and puts it back](https://raw.githubusercontent.com/wiki/blue-panels/coole/assets/filter.gif)
 
 ## Folding
 
@@ -68,21 +69,21 @@ unfolds it again. **Command > Unfold all** opens every fold.
 
 ## The undo history
 
-**Edit > Undo history** lists the groups of changes that can be undone and
-redone, each with its line, what it did and a preview of the text. Enter on
-one takes the file back, or forward, to that point at once, instead of
-pressing Ctrl-U over and over.
+**Ctrl-T**, **Alt-Shift-U** or **Edit > Undo history** lists the groups of
+changes that can be undone and redone, each with its line, what it did and a
+preview of the text. Enter on one takes the file back, or forward, to that
+point at once, instead of pressing Ctrl-U over and over.
 
 ![A few changes, then the undo history, and a jump back to the first of them](https://raw.githubusercontent.com/wiki/blue-panels/coole/assets/undo.gif)
 
 ## Small things that help
 
-- **Alt-T** sorts the marked lines, **Alt-P** formats the paragraph,
-  **Alt-U** inserts the output of a shell command, and **Ctrl-Q** inserts a key
+- **Alt-t** sorts the marked lines, **Alt-p** formats the paragraph,
+  **Alt-u** inserts the output of a shell command, and **Ctrl-Q** inserts a key
   or a code point given as `U+XXXX`. These four are [Lua scripts](Lua-scripts).
 - **Ctrl-P** checks the spelling of the word under the cursor with aspell or
   hunspell; the Plugins menu checks the whole file.
-- **Alt-E** chooses the encoding the text is in, and the file is shown in the
+- **Alt-e** chooses the encoding the text is in, and the file is shown in the
   encoding of the terminal.
 - A file that needs root is saved through sudo when you are not root.
 - **Alt-_** shows the tabs and the trailing spaces.

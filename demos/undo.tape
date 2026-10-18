@@ -1,6 +1,5 @@
-# The undo history browser (Edit -> Undo history, Alt-Shift-U): every group
-# of changes with its line and a preview, and a jump back to any point of
-# the history.
+# The undo history browser (Ctrl-T, Alt-Shift-U): every group of changes
+# with its line and a preview, and a jump back to any point of the history.
 Source ../settings.tape
 
 Hide
@@ -14,7 +13,8 @@ Type "l"
 Sleep 300ms
 Type "11" Enter
 Sleep 500ms
-Ctrl+T
+Escape
+Type "x"
 Sleep 300ms
 Left
 Type " /* undefined */"
@@ -30,14 +30,7 @@ Ctrl+W
 Type "    /* pop two operands, apply the operator */"
 Enter
 Sleep 800ms
-Escape
-Type "9"
-Sleep 500ms
-Right
-Sleep 500ms
-Down@400ms 3
-Sleep 600ms
-Enter
+Ctrl+T
 Sleep 2s
 Down@500ms 4
 Sleep 1.5s

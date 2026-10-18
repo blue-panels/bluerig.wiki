@@ -21,7 +21,7 @@ It is the terminal of Midnight Commander, with its scrollback:
 |---|---|
 | **Shift**-arrows | Mark the output |
 | **Ctrl-Ins**, **F2** | Copy the marked output to the clipboard |
-| **Alt-S** | Search the output for what you type next |
+| **Alt-s** | Search the output for what you type next |
 | **Alt-Shift-S** | Show only the rows that match what you type next |
 | **F4** | Show only the rows that match the mark, or the word under the cursor |
 | **F5** | Turn that filter off, and on again |
@@ -33,7 +33,7 @@ as it grows.
 
 In `[Terminal]` of `~/.config/coole/ini`, `window_height` is the height of the
 window the first time it is shown, in percent of the screen (25 by default),
-and `search_direction=up` makes Alt-S run upwards, as in `less`.
+and `search_direction=up` makes Alt-s run upwards, as in `less`.
 
 The [Git](Git) plugin types its pushes and pulls into this shell, and the
 [debugger](Debugger) runs a program in a terminal tab of its own.

@@ -44,9 +44,9 @@ the syntax highlighting, and a list of words for the macro.
 | `overview` | The tree, an outline jump, README with its Preview, the terminal |
 | `syntax` | HTML, a Smarty template, markdown and a shell script |
 | `fold` | Alt-Shift-F on four functions, the whole file on one screen |
-| `filter` | The Filter button of the search dialog, Alt-S |
+| `filter` | The Filter button of the search dialog, Alt-s |
 | `undo` | A few changes and a jump back in the undo history |
-| `macros` | Ctrl-R, a macro on Alt-Z, the Macro Explorer |
+| `macros` | Ctrl-R, a macro on Alt-z, the Macro Explorer |
 | `preview-markdown` | A row typed into a table, the mermaid diagram |
 | `preview-json` | A member added, the text broken and fixed again |
 | `project` | The tree with the outline, Alt-Shift-P by name and by symbol, Alt-Shift-A |
@@ -64,7 +64,8 @@ VHS has no function keys, no Home and End, and no Shift with the arrows.
   by a letter as Alt with it, so a tape types `Escape` and then `9` for F9,
   `Escape` and then `P` for Alt-Shift-P. `demos/config/ini` turns on
   `old_esc_mode` with a timeout long enough for that.
-- `demos/config/keymap.ini` binds Home and End to Ctrl-W and Ctrl-T as well.
+- The keymap the tapes run with binds Home and End to Ctrl-W and Alt-x as
+  well.
 - The box drawing of the Lua script `draw-table` needs Shift and the arrows,
   so it has no demo.
 
@@ -72,7 +73,9 @@ VHS has no function keys, no Home and End, and no Shift with the arrows.
 
 - The windows of a project come back when coole starts again in it: a tape
   that starts coole twice finds the Preview it opened the first time.
-- Alt-Shift-U, the undo history, is taken by the Lua script on Alt-U (Lua
-  keys are case-insensitive), so `undo` goes through the Edit menu.
+- The program of the build is given the syntax files, the skins and the
+  keymap of the source tree (`COOLE_SRC`, `~/dev/coole` by default) and the
+  Lua runtime of the build: otherwise it would run with the older ones that
+  are installed.
 - `GIT_PAGER=cat` is set, so `git log` in the terminal does not stop in a
   pager.

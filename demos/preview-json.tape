@@ -15,7 +15,8 @@ Type "l"
 Sleep 300ms
 Type "8" Enter
 Sleep 400ms
-Ctrl+T
+Escape
+Type "x"
 Left@150ms 2
 Sleep 300ms
 Type ', "slow": true'

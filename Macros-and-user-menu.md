@@ -7,7 +7,7 @@
 key, or **Ctrl-A** followed by it, plays the macro back.
 
 The demo turns a list of words into lines of a C table: the macro is recorded
-on the first line, bound to Alt-Z, and played on the other three.
+on the first line, bound to Alt-z, and played on the other three.
 
 ![A macro recorded on the first line, played on the others, and shown in the Macro Explorer](https://raw.githubusercontent.com/wiki/blue-panels/coole/assets/macros.gif)
 

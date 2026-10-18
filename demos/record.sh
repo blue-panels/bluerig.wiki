@@ -7,6 +7,8 @@
 # COOLE_BUILD names the meson build directory of coole whose program is
 # recorded (default ~/dev/coole-build); the program runs through
 # "meson devenv", so the editor plugins of that build are the ones loaded.
+# COOLE_SRC is its source tree (default ~/dev/coole), whose syntax files,
+# skins and keymap the program is given.
 #
 # Every tape gets a fresh scratch directory: its own HOME and XDG
 # directories, so the configuration of the user is never read or written,
@@ -18,6 +20,7 @@ set -eu
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 assets=$here/../assets
 build=${COOLE_BUILD:-$HOME/dev/coole-build}
+src=${COOLE_SRC:-$HOME/dev/coole}
 work=${TMPDIR:-/tmp}/coole-demos
 project=$work/home/calc
 
@@ -83,6 +86,20 @@ for tape in $tapes; do
     # A plain prompt, so the shell does not stand out in the demos.
     printf 'PS1="\\$ "\n' > "$work/home/.bashrc"
     cp -r "$here/config/." "$work/home/.config/coole/"
+    # The program of the build runs with the data of the installed one, which
+    # may be older: the syntax files, the skins and the keymap of the source
+    # tree are put where the user's own go, and they come first.  The keymap
+    # gives Home and End keys VHS can send, Ctrl-W and Alt-X.
+    mkdir -p "$work/home/.local/share/coole/syntax" "$work/home/.local/share/coole/skins" \
+        "$work/home/.local/lib/coole/runtime-plugins"
+    cp "$src"/misc/syntax/*.syntax "$work/home/.local/share/coole/syntax/"
+    cp "$src"/misc/skins/*.ini "$work/home/.local/share/coole/skins/"
+    sed -e 's/^Home = home$/Home = home; ctrl-w/' -e 's/^End = end$/End = end; alt-x/' \
+        "$src/misc/keymap.default.ini" > "$work/home/.config/coole/keymap.ini"
+    # and the Lua runtime of the build, which runs the scripts of the editor
+    if [ -f "$build/src/plugins/lua/mc-lua.so" ]; then
+        ln -s "$build/src/plugins/lua/mc-lua.so" "$work/home/.local/lib/coole/runtime-plugins/"
+    fi
     # VHS drives a chromium it keeps in ~/.cache/rod: share the one
     # already downloaded instead of fetching it into every scratch home.
     if [ -d "$HOME/.cache/rod" ]; then

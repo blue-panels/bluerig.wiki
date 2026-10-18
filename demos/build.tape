@@ -14,7 +14,8 @@ Type "l"
 Sleep 300ms
 Type "18" Enter
 Sleep 400ms
-Ctrl+T
+Escape
+Type "x"
 Left
 Type ", unused"
 Sleep 600ms
@@ -23,7 +24,8 @@ Type "l"
 Sleep 300ms
 Type "12" Enter
 Sleep 400ms
-Ctrl+T
+Escape
+Type "x"
 Left@150ms 1
 Backspace
 Type "c"
@@ -40,7 +42,8 @@ Sleep 2s
 Escape
 Type "J"
 Sleep 2s
-Ctrl+T
+Escape
+Type "x"
 Left@150ms 1
 Backspace
 Type "b"
@@ -50,7 +53,8 @@ Type "l"
 Sleep 300ms
 Type "18" Enter
 Sleep 400ms
-Ctrl+T
+Escape
+Type "x"
 Left
 Backspace@80ms 8
 Sleep 600ms

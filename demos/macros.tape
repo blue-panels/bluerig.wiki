@@ -12,7 +12,8 @@ Ctrl+R
 Sleep 600ms
 Type "    { "
 Type '"'
-Ctrl+T
+Escape
+Type "x"
 Type '", 2 },'
 Down
 Ctrl+W
