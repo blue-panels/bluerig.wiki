@@ -8,10 +8,10 @@ your hooks, configuration and identity apply.
 **Alt-Shift-C** opens it on the tab **Status**, **Alt-Shift-L** on the tab
 **Log**.
 
-![The status with the diff of calc.c, the file staged, a message typed and committed with F2, then the log with the files and the diff of a commit](https://raw.githubusercontent.com/wiki/blue-panels/coole/assets/git.gif)
+![The status with the diff of calc.c, the file staged, a message typed and committed with F2, then the log with the files and the diff of a commit](https://raw.githubusercontent.com/wiki/blue-panels/bluerig/assets/git.gif)
 
 ```
- +-[COOLE_EDITMSG]---------------------++-[Diff]----------------+
+ +-[BLUERIG_EDITMSG]---------------------++-[Diff]----------------+
  | the message of the next commit      || the diff of the file  |
  +-------------------------------------+| or of the commit      |
  +=[ 1 Status ] [ 2 Log ] [ 3 Graph ]==+|                       |
@@ -61,5 +61,5 @@ The message is an ordinary editor window: write it, amend it, or give any
 commit of the branch another message. **F11** there opens a menu of trailers,
 checks, and a message written by AI from the staged diff.
 
-`coole -G DIR` opens the git window alone, which is how the git panel of
+`bluerig -G DIR` opens the git window alone, which is how the git panel of
 Midnight Commander can use it.

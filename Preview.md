@@ -18,7 +18,7 @@ code in the colours of the editor, formulas as symbols, and **mermaid
 diagrams drawn as text**: flowcharts, sequence diagrams, class diagrams and
 pie charts. The settings of the renderer are in **Options > Manage plugins**.
 
-![README.md with its Preview: a row typed into the table appears in the drawn table at once, then the mermaid flowchart and the block of C](https://raw.githubusercontent.com/wiki/blue-panels/coole/assets/preview-markdown.gif)
+![README.md with its Preview: a row typed into the table appears in the drawn table at once, then the mermaid flowchart and the block of C](https://raw.githubusercontent.com/wiki/blue-panels/bluerig/assets/preview-markdown.gif)
 
 ## JSON and XML
 
@@ -29,7 +29,7 @@ becomes a table. Comments and a comma before a closing bracket are accepted.
 While the text does not parse, halfway through a change, the error and its
 place are shown above the last view that did.
 
-![tests.json with its Preview: a member added, the text broken for a moment with the error shown above the last good view, and fixed again](https://raw.githubusercontent.com/wiki/blue-panels/coole/assets/preview-json.gif)
+![tests.json with its Preview: a member added, the text broken for a moment with the error shown above the last good view, and fixed again](https://raw.githubusercontent.com/wiki/blue-panels/bluerig/assets/preview-json.gif)
 
 XML comes out an element to a line: a short text on the line of its element,
 the attributes one to a line when they do not fit, the number of elements an
@@ -46,4 +46,4 @@ start is decoded, so a string of megabytes costs no more than a short one.
 
 A Lua script can register a renderer for a type of file, or show any text of
 its own in the windows of the viewer. See
-[`doc/LUA_PLUGINS.md`](https://github.com/blue-panels/coole/blob/master/doc/LUA_PLUGINS.md).
+[`doc/LUA_PLUGINS.md`](https://github.com/blue-panels/bluerig/blob/master/doc/LUA_PLUGINS.md).

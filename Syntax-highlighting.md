@@ -1,13 +1,13 @@
 # Syntax highlighting
 
-coole colours over a hundred languages and file formats: C and its family,
+bluerig colours over a hundred languages and file formats: C and its family,
 Python, shell, Go, Rust, JavaScript and TypeScript, HTML, CSS, markdown, JSON,
 YAML, TOML, meson and cmake, git commit messages, diffs, and many more. A file
 that has no rules of its own still has its numbers, strings and symbols
 coloured. **Ctrl-S** turns highlighting off and on, and **Options > Syntax
 highlighting** picks the rules by hand when the name of a file says nothing.
 
-![HTML with its style sheet and script, a Smarty template laid over HTML, markdown with its blocks of code, a shell script](https://raw.githubusercontent.com/wiki/blue-panels/coole/assets/syntax.gif)
+![HTML with its style sheet and script, a Smarty template laid over HTML, markdown with its blocks of code, a shell script](https://raw.githubusercontent.com/wiki/blue-panels/bluerig/assets/syntax.gif)
 
 ## One language inside another
 
@@ -24,7 +24,7 @@ to the rules of another language:
   in a string of an attribute or in a script, and HTML reads the rest as if
   they were not there.
 
-![A markdown file of many languages: awk, Python and SQL inside a shell script, CSS and JavaScript inside HTML, a Jinja2 template, C, JSON, a mermaid diagram and a diff, each in the colors of its own rules](https://raw.githubusercontent.com/wiki/blue-panels/coole/assets/nested.gif)
+![A markdown file of many languages: awk, Python and SQL inside a shell script, CSS and JavaScript inside HTML, a Jinja2 template, C, JSON, a mermaid diagram and a diff, each in the colors of its own rules](https://raw.githubusercontent.com/wiki/blue-panels/bluerig/assets/nested.gif)
 
 ## Kinds of text, colors from the skin
 
@@ -48,7 +48,7 @@ files may keep them.
 
 ## Your own rules
 
-**Options > Syntax file** opens `~/.local/share/coole/syntax/Syntax`. It is
+**Options > Syntax file** opens `~/.local/share/bluerig/syntax/Syntax`. It is
 read before the installed one and holds only what you add or want otherwise:
 an entry of yours wins for the files it matches, and every other file type
 still comes from the system file. (Older versions made a full copy of the
@@ -89,5 +89,5 @@ context " " green
   `rgb555` and `gray0` to `gray23`, with attributes `bold`, `italic`,
   `underline`, `reverse`, `blink`.
 
-The full reference is the *Syntax Highlighting* section of `man coole`, and
-the installed rules (`coole -f` prints where) are the best examples.
+The full reference is the *Syntax Highlighting* section of `man bluerig`, and
+the installed rules (`bluerig -f` prints where) are the best examples.

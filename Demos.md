@@ -3,25 +3,25 @@
 The animations on this wiki are recorded with
 [VHS](https://github.com/charmbracelet/vhs) from the tapes in `demos/` of
 this wiki repository
-(`git clone https://github.com/blue-panels/coole.wiki.git`). They land in
+(`git clone https://github.com/blue-panels/bluerig.wiki.git`). They land in
 `assets/`, next to it.
 
 ## Recording
 
-VHS, ttyd and ffmpeg are needed, and a build directory of coole:
+VHS, ttyd and ffmpeg are needed, and a build directory of bluerig:
 
 ```sh
 cd demos
 ./record.sh                       # every tape
 ./record.sh fold git              # those tapes
-COOLE_BUILD=~/src/coole/build ./record.sh
+BLUERIG_BUILD=~/src/bluerig/build ./record.sh
 ```
 
-`COOLE_BUILD` is the meson build directory whose coole is recorded
+`BLUERIG_BUILD` is the meson build directory whose bluerig is recorded
 (`~/dev/coole-build` by default). The program runs through `meson devenv`, so
 the plugins of that build are the ones loaded, not installed ones.
 
-Every tape gets a fresh scratch directory, `${TMPDIR:-/tmp}/coole-demos`: a
+Every tape gets a fresh scratch directory, `${TMPDIR:-/tmp}/bluerig-demos`: a
 home of its own with the settings of `demos/config/`, so your own
 configuration is never read or written, and in it `~/calc`, a copy of
 `demos/fixtures/calc` made a git repository with a short history. Some tapes
@@ -52,7 +52,7 @@ the syntax highlighting, and a list of words for the macro.
 | `project` | The tree with the outline, Alt-Shift-P by name and by symbol, Alt-Shift-A |
 | `build` | An error and a warning marked, Alt-Shift-J, a clean build |
 | `git` | Stage, commit with a message, the log |
-| `debugger` | `coole -D`, a breakpoint, the Program tab, F8 |
+| `debugger` | `bluerig -D`, a breakpoint, the Program tab, F8 |
 | `terminal` | Ctrl-O, a command or two, hidden and shown again |
 | `nested` | A markdown file of fenced blocks, with languages inside them in turn |
 | `skins` | Six skins over the same windows |
@@ -61,7 +61,7 @@ the syntax highlighting, and a list of words for the macro.
 
 VHS has no function keys, no Home and End, and no Shift with the arrows.
 
-- coole reads `Esc` followed by a digit as a function key and `Esc` followed
+- bluerig reads `Esc` followed by a digit as a function key and `Esc` followed
   by a letter as Alt with it, so a tape types `Escape` and then `9` for F9,
   `Escape` and then `P` for Alt-Shift-P. `demos/config/ini` turns on
   `old_esc_mode` with a timeout long enough for that.
@@ -72,10 +72,10 @@ VHS has no function keys, no Home and End, and no Shift with the arrows.
 
 ## Things to know when writing a tape
 
-- The windows of a project come back when coole starts again in it: a tape
-  that starts coole twice finds the Preview it opened the first time.
+- The windows of a project come back when bluerig starts again in it: a tape
+  that starts bluerig twice finds the Preview it opened the first time.
 - The program of the build is given the syntax files, the skins and the
-  keymap of the source tree (`COOLE_SRC`, `~/dev/coole` by default) and the
+  keymap of the source tree (`BLUERIG_SRC`, `~/dev/coole` by default) and the
   Lua runtime of the build: otherwise it would run with the older ones that
   are installed.
 - `GIT_PAGER=cat` is set, so `git log` in the terminal does not stop in a

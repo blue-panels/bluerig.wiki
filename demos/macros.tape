@@ -3,7 +3,7 @@
 Source ../settings.tape
 
 Hide
-Type "coole ops.txt" Enter
+Type "bluerig ops.txt" Enter
 Sleep 1.5s
 Show
 

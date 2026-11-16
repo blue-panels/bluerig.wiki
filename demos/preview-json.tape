@@ -3,7 +3,7 @@
 Source ../settings.tape
 
 Hide
-Type "coole tests.json" Enter
+Type "bluerig tests.json" Enter
 Sleep 1.5s
 Show
 

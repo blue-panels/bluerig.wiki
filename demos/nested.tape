@@ -5,7 +5,7 @@
 Source ../settings.tape
 
 Hide
-Type "coole NESTED.md" Enter
+Type "bluerig NESTED.md" Enter
 Sleep 1.5s
 Show
 

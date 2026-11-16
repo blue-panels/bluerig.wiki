@@ -1,9 +1,9 @@
 # Installing
 
-There are no releases of coole yet. It is built from source with
+There are no releases of bluerig yet. It is built from source with
 [meson](https://mesonbuild.com) (0.61 or newer) and ninja. The recipes for
 Debian and Ubuntu, Fedora, Arch and Gentoo packages are in
-[`packaging/`](https://github.com/blue-panels/coole/tree/master/packaging),
+[`packaging/`](https://github.com/blue-panels/bluerig/tree/master/packaging),
 and a release will build them from its tag.
 
 ## Dependencies
@@ -39,7 +39,7 @@ To run the program straight from the build directory, with the plugins it has
 just built rather than installed ones:
 
 ```sh
-meson devenv -C build coole file.c
+meson devenv -C build bluerig file.c
 ```
 
 ## Install
@@ -67,20 +67,20 @@ install put in place.
 | `--buildtype=debug` / `release` | The usual meson build types |
 | `-Db_sanitize=address` | AddressSanitizer; the tests pass under it |
 
-## Where coole keeps things
+## Where bluerig keeps things
 
 | What | Where |
 |---|---|
-| Settings (`ini`, `keymap.ini`, `layouts.ini`) | `~/.config/coole/` |
-| Data: history, macros, positions in files, your syntax rules and skins | `~/.local/share/coole/` |
-| Temporary files | `~/.cache/coole/` |
-| System configuration | `/etc/coole/` (with `--sysconfdir=/etc`) |
+| Settings (`ini`, `keymap.ini`, `layouts.ini`) | `~/.config/bluerig/` |
+| Data: history, macros, positions in files, your syntax rules and skins | `~/.local/share/bluerig/` |
+| Temporary files | `~/.cache/bluerig/` |
+| System configuration | `/etc/bluerig/` (with `--sysconfdir=/etc`) |
 
-`coole -F` prints all of these directories, with the plugins it found.
+`bluerig -F` prints all of these directories, with the plugins it found.
 
 ## Reporting problems
 
-Open an [issue](https://github.com/blue-panels/coole/issues) with
-`coole --version`, your system, and the build options if you know them
-(`coole --configure-options`). For a crash, attach a backtrace
-(`gdb coole core`, then `where`).
+Open an [issue](https://github.com/blue-panels/bluerig/issues) with
+`bluerig --version`, your system, and the build options if you know them
+(`bluerig --configure-options`). For a crash, attach a backtrace
+(`gdb bluerig core`, then `where`).

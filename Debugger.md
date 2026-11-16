@@ -6,12 +6,12 @@ the gutter, steps through the source, and the call stack, the local variables
 and the watches in a panel beside it. While the program is stopped, the values
 of the variables are shown at the end of the lines that use them.
 
-![coole -D: a breakpoint in divide, F5 builds and runs the calculator in the Program tab, 1 0 / stops it with a = 1 and b = 0 in the panel, and F8 steps on, out of divide into apply](https://raw.githubusercontent.com/wiki/blue-panels/coole/assets/debugger.gif)
+![bluerig -D: a breakpoint in divide, F5 builds and runs the calculator in the Program tab, 1 0 / stops it with a = 1 and b = 0 in the panel, and F8 steps on, out of divide into apply](https://raw.githubusercontent.com/wiki/blue-panels/bluerig/assets/debugger.gif)
 
 ## Starting
 
 ```sh
-coole -D .          # or coole --debug DIR
+bluerig -D .          # or bluerig --debug DIR
 ```
 
 opens the project of that directory to debug it: its latest file, the tree of
@@ -60,7 +60,7 @@ says; a line typed there goes to GDB.
 
 ## Other languages
 
-Most debuggers speak the Debug Adapter Protocol, and coole speaks it too. A
+Most debuggers speak the Debug Adapter Protocol, and bluerig speaks it too. A
 program is given its adapter by the name of its file:
 
 | File | Adapter |
@@ -77,6 +77,6 @@ F6 on a line of a script, F5 and Enter in the form: the same as for C.
 
 A project may have several configurations: **Debug > New configuration**,
 **Select configuration**, **Configure selected**. They are kept with your
-settings, or in `.coole/debug.ini` of the project for everyone who works on
+settings, or in `.bluerig/debug.ini` of the project for everyone who works on
 it. When the debugger starts, the windows are put as the layout *Debug* has
 them, and put back when it stops (**Window > Layout**).

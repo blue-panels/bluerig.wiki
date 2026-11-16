@@ -4,7 +4,7 @@
 Source ../settings.tape
 
 Hide
-Type "coole page.html" Enter
+Type "bluerig page.html" Enter
 Sleep 1.5s
 Show
 Sleep 4s
@@ -13,7 +13,7 @@ Hide
 Escape
 Type "0"
 Sleep 500ms
-Type "clear; coole report.tpl" Enter
+Type "clear; bluerig report.tpl" Enter
 Sleep 1.5s
 Show
 Sleep 4s
@@ -22,7 +22,7 @@ Hide
 Escape
 Type "0"
 Sleep 500ms
-Type "clear; coole README.md" Enter
+Type "clear; bluerig README.md" Enter
 Sleep 1.5s
 Show
 Sleep 4s
@@ -31,7 +31,7 @@ Hide
 Escape
 Type "0"
 Sleep 500ms
-Type "clear; coole deploy.sh" Enter
+Type "clear; bluerig deploy.sh" Enter
 Sleep 1.5s
 Show
 Sleep 4s

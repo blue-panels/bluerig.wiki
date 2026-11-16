@@ -1,7 +1,7 @@
 # Project
 
-coole knows the project a file is part of, without being told: the nearest
-directory above the file with a `.coole` or a `.git` in it, else the outermost
+bluerig knows the project a file is part of, without being told: the nearest
+directory above the file with a `.bluerig` or a `.git` in it, else the outermost
 one with a build file (`meson.build`, `CMakeLists.txt`, `Makefile` and the
 like) up to the home directory, else the directory of the file. **File > Open
 project** chooses another one.
@@ -10,7 +10,7 @@ The files of the project are what git knows and does not ignore, in a
 repository; else everything under the project but hidden directories and
 build trees.
 
-![The tree of the project with the outline of calc.c, a function picked from it, stk to find stack.c, Alt-Shift-A to its header, and @divi to the function divide](https://raw.githubusercontent.com/wiki/blue-panels/coole/assets/project.gif)
+![The tree of the project with the outline of calc.c, a function picked from it, stk to find stack.c, Alt-Shift-A to its header, and @divi to the function divide](https://raw.githubusercontent.com/wiki/blue-panels/bluerig/assets/project.gif)
 
 ## The keys
 
@@ -49,7 +49,7 @@ goes to the next name that starts with it.
 ## Code navigation
 
 The symbols, the outline and the jumps come from **ctags**: the ctags plugin
-indexes the project in the background into `.coole/tags` and keeps the index
+indexes the project in the background into `.bluerig/tags` and keeps the index
 fresh as files are saved. Universal Ctags is best
 (`sudo apt install universal-ctags`). A `tags` file of your own at the root of
 the project is used as it is.

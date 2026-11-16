@@ -3,7 +3,7 @@
 Source ../settings.tape
 
 Hide
-Type "coole main.c" Enter
+Type "bluerig main.c" Enter
 Sleep 1.5s
 Show
 

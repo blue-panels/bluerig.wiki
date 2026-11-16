@@ -9,7 +9,7 @@ key, or **Ctrl-A** followed by it, plays the macro back.
 The demo turns a list of words into lines of a C table: the macro is recorded
 on the first line, bound to Alt-z, and played on the other three.
 
-![A macro recorded on the first line, played on the others, and shown in the Macro Explorer](https://raw.githubusercontent.com/wiki/blue-panels/coole/assets/macros.gif)
+![A macro recorded on the first line, played on the others, and shown in the Macro Explorer](https://raw.githubusercontent.com/wiki/blue-panels/bluerig/assets/macros.gif)
 
 **Command > Record/Repeat actions** is the quick variant: it records what
 follows until it is chosen again, then asks how many times to repeat it.
@@ -19,7 +19,7 @@ follows until it is chosen again, then asks how many times to repeat it.
 **Alt-Shift-M** lists the macros with the key each one answers to and the
 actions it is made of. **Run** plays one, **Delete** removes it, and **Edit
 file** opens the file they are kept in,
-`~/.local/share/coole/macros`.
+`~/.local/share/bluerig/macros`.
 
 ## A shell script on a key
 
@@ -31,22 +31,22 @@ section of the macros file
 ctrl-W=ExecuteScript:25;
 ```
 
-makes Ctrl-W run `~/.local/share/coole/macros.d/macro.25.sh`. The scripts have
+makes Ctrl-W run `~/.local/share/bluerig/macros.d/macro.25.sh`. The scripts have
 the format of the entries of the user menu below and take the same `%`
 macros; a first line `#silent` runs one without asking for its parameters.
 Examples are installed in the `examples/macros.d/` directory of the data
-directory (`coole -f` prints it).
+directory (`bluerig -f` prints it).
 
 ## The user menu
 
 **F11** opens a menu of shell commands that run on the file being edited or
 on the block. The menu comes from the first file found of:
 
-1. `.coole.menu` in the current directory (only when it belongs to you or to
+1. `.bluerig.menu` in the current directory (only when it belongs to you or to
    root, and nobody else can write it),
-2. `~/.config/coole/menu`,
-3. `~/coole.menu`,
-4. `coole.menu` of the system configuration, then of the data directory.
+2. `~/.config/bluerig/menu`,
+3. `~/bluerig.menu`,
+4. `bluerig.menu` of the system configuration, then of the data directory.
 
 **Options > Menu file** opens it in the editor. A line that starts with a
 letter is an entry, the letter its hot key; the lines under it that start with

@@ -5,7 +5,7 @@ in a window above it. **Ctrl-O** in the terminal hides it again, and the file
 takes the whole screen back. The shell goes on running while it is hidden:
 what it prints in the meantime is there when it comes back.
 
-![Ctrl-O under main.c: git log, the calculator built and run, then hidden and shown again as it was](https://raw.githubusercontent.com/wiki/blue-panels/coole/assets/terminal.gif)
+![Ctrl-O under main.c: git log, the calculator built and run, then hidden and shown again as it was](https://raw.githubusercontent.com/wiki/blue-panels/bluerig/assets/terminal.gif)
 
 The shell is the one `SHELL` names (bash, zsh, fish, tcsh and the other shells
 that print a prompt) and it starts in the directory of the file. The window is
@@ -31,7 +31,7 @@ It is the terminal of Midnight Commander, with its scrollback:
 Every other key goes to the shell. The search and the filter follow the output
 as it grows.
 
-In `[Terminal]` of `~/.config/coole/ini`, `window_height` is the height of the
+In `[Terminal]` of `~/.config/bluerig/ini`, `window_height` is the height of the
 window the first time it is shown, in percent of the screen (25 by default),
 and `search_direction=up` makes Alt-s run upwards, as in `less`.
 

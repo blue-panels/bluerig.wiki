@@ -1,4 +1,4 @@
-**[coole](Home)**
+**[bluerig](Home)**
 
 - [Installing](Installing)
 - [Coming from mcedit](Coming-from-mcedit)

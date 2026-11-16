@@ -1,17 +1,17 @@
-# coole
+# bluerig
 
-**coole is a console text editor.** It runs full screen in any terminal, from
+**bluerig is a console text editor.** It runs full screen in any terminal, from
 the Linux console to tmux and a remote session over ssh, and it is at home
 with the keys of mcedit: F2 saves, F3 marks, F7 searches, F10 quits.
 
-coole continues **cooledit**, the editor Paul Sheer wrote, whose terminal
+bluerig continues **cooledit**, the editor Paul Sheer wrote, whose terminal
 version lived on for many years as the internal editor of GNU Midnight
-Commander. coole takes that editor with the fixes and features it gained
+Commander. bluerig takes that editor with the fixes and features it gained
 there, and grows it into an editor of its own: a project at hand, a build, a
 debugger, git, a terminal and a preview of the file, each in a window beside
 the text, and all of it still light enough to open a file in an instant.
 
-![coole: a C file with the tree of its project, the README with its Preview, and the shell at the bottom](https://raw.githubusercontent.com/wiki/blue-panels/coole/assets/overview.gif)
+![bluerig: a C file with the tree of its project, the README with its Preview, and the shell at the bottom](https://raw.githubusercontent.com/wiki/blue-panels/bluerig/assets/overview.gif)
 
 ## What it does
 
@@ -31,15 +31,15 @@ the text, and all of it still light enough to open a file in an instant.
 
 ## Getting it
 
-There are no releases yet: coole is built from source with meson. See
+There are no releases yet: bluerig is built from source with meson. See
 [Installing](Installing).
 
 ```sh
-git clone https://github.com/blue-panels/coole.git
-cd coole
+git clone https://github.com/blue-panels/bluerig.git
+cd bluerig
 meson setup build
 meson compile -C build
-./build/src/coole file.c
+./build/src/bluerig file.c
 ```
 
 Coming from mcedit? [Coming from mcedit](Coming-from-mcedit) lists what stays
@@ -47,7 +47,7 @@ the same and what is new.
 
 ## Help inside the editor
 
-**F1** opens the built-in help, and `man coole` the manual page. Every menu
+**F1** opens the built-in help, and `man bluerig` the manual page. Every menu
 entry shows its key. The plugins (project, build, debugger, git, terminal,
 spell, ctags) have help pages of their own, reached from the help index.
 
@@ -55,4 +55,4 @@ spell, ctags) have help pages of their own, reached from the help index.
 
 The animations on this wiki are recorded from scripts in the
 [`demos/`](Demos) directory of the wiki repository, against a small demo
-project, so that they can be recorded again when coole changes.
+project, so that they can be recorded again when bluerig changes.

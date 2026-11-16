@@ -1,3 +1,3 @@
-[coole on GitHub](https://github.com/blue-panels/coole) |
-[Issues](https://github.com/blue-panels/coole/issues) |
-**F1** in the editor and `man coole` have the full reference.
+[bluerig on GitHub](https://github.com/blue-panels/bluerig) |
+[Issues](https://github.com/blue-panels/bluerig/issues) |
+**F1** in the editor and `man bluerig` have the full reference.

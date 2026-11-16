@@ -1,9 +1,9 @@
 # Editing
 
-coole is used without learning: **F9** opens the menu, and every command shows
+bluerig is used without learning: **F9** opens the menu, and every command shows
 its key there and on the bar of function keys at the bottom. This page is a
 tour of what is worth knowing beyond that. The full list of keys is in the
-manual (`man coole`, or **F1**).
+manual (`man bluerig`, or **F1**).
 
 `Alt` can always be typed as `Esc` followed by the key, which helps in a
 terminal that keeps Alt for itself.
@@ -41,7 +41,7 @@ The windows of the plugins, the tree of the project, the Preview, the panel
 of the debugger, the terminal and the output of the build, stand in docks at
 the right and at the bottom of the screen. **Window > Layout** keeps
 arrangements of them under a name, and the windows of a project come back
-when coole starts again with one of its files.
+when bluerig starts again with one of its files.
 
 ## Search, replace and the line filter
 
@@ -56,7 +56,7 @@ their numbers, and the gutter marks where lines are hidden. **Alt-s** lifts
 the filter and puts it back; **Alt-Shift-S** filters at once by the word
 under the cursor or by the block.
 
-![The Filter button of the search dialog keeps the lines with stack_, Alt-s lifts the filter and puts it back](https://raw.githubusercontent.com/wiki/blue-panels/coole/assets/filter.gif)
+![The Filter button of the search dialog keeps the lines with stack_, Alt-s lifts the filter and puts it back](https://raw.githubusercontent.com/wiki/blue-panels/bluerig/assets/filter.gif)
 
 ## Folding
 
@@ -65,7 +65,7 @@ that matches it; with a block marked, it folds the block. The first line of a
 fold stays on the screen, with a mark in the gutter, and **Alt-Shift-F** on it
 unfolds it again. **Command > Unfold all** opens every fold.
 
-![Four functions folded one after another, the whole file in one screen, and one of them unfolded again](https://raw.githubusercontent.com/wiki/blue-panels/coole/assets/fold.gif)
+![Four functions folded one after another, the whole file in one screen, and one of them unfolded again](https://raw.githubusercontent.com/wiki/blue-panels/bluerig/assets/fold.gif)
 
 ## The undo history
 
@@ -74,7 +74,7 @@ changes that can be undone and redone, each with its line, what it did and a
 preview of the text. Enter on one takes the file back, or forward, to that
 point at once, instead of pressing Ctrl-U over and over.
 
-![A few changes, then the undo history, and a jump back to the first of them](https://raw.githubusercontent.com/wiki/blue-panels/coole/assets/undo.gif)
+![A few changes, then the undo history, and a jump back to the first of them](https://raw.githubusercontent.com/wiki/blue-panels/bluerig/assets/undo.gif)
 
 ## Small things that help
 

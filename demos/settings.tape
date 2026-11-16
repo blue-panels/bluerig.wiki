@@ -1,5 +1,5 @@
 # Settings shared by every tape: the size of the screen, the font and the
-# 16 colours of the VGA text mode, the ones coole is drawn for.
+# 16 colours of the VGA text mode, the ones bluerig is drawn for.
 Set Shell bash
 Set FontSize 16
 Set FontFamily "JetBrains Mono"

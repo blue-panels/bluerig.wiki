@@ -4,7 +4,7 @@
 Source ../settings.tape
 
 Hide
-Type "coole calc.c" Enter
+Type "bluerig calc.c" Enter
 Sleep 1.5s
 Show
 

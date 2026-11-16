@@ -1,4 +1,4 @@
-[coole]
+[bluerig]
 old_esc_mode=true
 old_esc_mode_timeout=400000
 editor_line_state=true
@@ -7,7 +7,7 @@ editor_option_save_position=false
 editor_edit_confirm_save=false
 auto_save_setup=false
 editor_sticky_windows=true
-skin=default
+skin=darkfar
 
 [Layout]
 keybar_visible=true

@@ -1,10 +1,10 @@
-# The debugger: coole -D opens the project to debug it; F6 puts a
+# The debugger: bluerig -D opens the project to debug it; F6 puts a
 # breakpoint, F5 builds and runs the program in a terminal tab, and when it
 # stops the panel shows the variables and the call stack; F8 steps over.
 Source ../settings.tape
 
 Hide
-Type "coole -D ." Enter
+Type "bluerig -D ." Enter
 Sleep 2s
 Show
 

@@ -3,7 +3,7 @@
 Source ../settings.tape
 
 Hide
-Type "coole README.md" Enter
+Type "bluerig README.md" Enter
 Sleep 1.5s
 Show
 
