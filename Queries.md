@@ -19,6 +19,11 @@ columns and the keys of the database.
 | **F6** | Write the query by AI from a request in a comment |
 | **Alt-Ctrl-S** | Show or hide the schema |
 
+**Ctrl-F6**, or **Query > Export the rows**, writes the rows of the last query
+to a file next to the queries, in the format chosen at the top of the dialog.
+
+![The rows of a query exported from the menu Query as a Markdown table, then the file opened from File > Open file](https://raw.githubusercontent.com/wiki/blue-panels/bluerig/assets/query-export.gif)
+
 What to connect to comes from the environment: `MC_QUERY_KIND=postgres` and the
 variables of libpq (`PGHOST`, `PGDATABASE`, `PGSERVICE` and the others), or
 `MC_MONGO_URI` for MongoDB. F1 in the editor has the whole help of the plugin.

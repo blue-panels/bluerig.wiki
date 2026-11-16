@@ -59,8 +59,10 @@ the syntax highlighting, and a list of words for the macro.
 | `find` | Find in project from the menu, the list narrowed as it is typed |
 | `lsp` | `bluerig -D` with clangd: completion, a problem marked, Alt-, and Alt-. |
 | `query` | `bluerig -Q` on PostgreSQL: F5, `EXPLAIN` from the menu of the queries, the schema |
+| `query-export` | The rows of a query exported as Markdown and the file opened |
+| `git-branches` | The tab Graph, the window of the branches: filter, F3, F7, Enter |
 
-The `query` tape needs a PostgreSQL on `127.0.0.1:55432`, user `tester`,
+The `query` and `query-export` tapes need a PostgreSQL on `127.0.0.1:55432`, user `tester`,
 password `secret`, with the database `shop` that `demos/fixtures/shop-db.sql`
 makes:
 

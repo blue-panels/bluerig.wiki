@@ -55,6 +55,8 @@ with how far each one is ahead and behind, and filters them as you type.
 **Enter** switches to one, **F7** makes a new branch, **F8** deletes one, and
 **F3** shows what a branch has that the current one has not.
 
+![The tab Graph with develop, a feature merged into it, a hotfix and a tag, then b for the branches: hot finds hotfix/divide, F3 compares it with master, F7 makes feature/sign from master and Enter switches to it](https://raw.githubusercontent.com/wiki/blue-panels/bluerig/assets/git-branches.gif)
+
 ## The message
 
 The message is an ordinary editor window: write it, amend it, or give any

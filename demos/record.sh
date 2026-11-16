@@ -25,7 +25,7 @@ work=${TMPDIR:-/tmp}/bluerig-demos
 project=$work/home/calc
 
 tapes='overview syntax fold filter undo macros preview-markdown preview-json
-project build git debugger terminal skins nested find lsp query'
+project build git debugger terminal skins nested find lsp query git-branches query-export'
 
 [ $# -gt 0 ] && tapes=$*
 
@@ -62,6 +62,36 @@ setup_git ()
     cd - >/dev/null
 }
 
+# branches for the graph and the window of the branches: develop with a
+# feature merged into it, a hotfix not merged, a tag, and master gone on
+setup_git_branches ()
+{
+    cd "$project"
+    commit_at () { GIT_AUTHOR_DATE="$1" GIT_COMMITTER_DATE="$1" git commit -q -am "$2"; }
+    git tag -a v0.9 -m 'calc 0.9'
+    git switch -q -c develop
+    printf 'modulo\n' >> ops.txt
+    commit_at '2026-10-08T10:00:00' 'ops: modulo'
+    git switch -q -c feature/parser
+    sed -i 's/char \*end;/char *end = NULL;/' calc.c
+    commit_at '2026-10-09T11:30:00' 'calc: end starts as NULL'
+    printf '\n' >> calc.h
+    commit_at '2026-10-10T16:10:00' 'calc: room for the parser'
+    git switch -q develop
+    GIT_AUTHOR_DATE='2026-10-11T09:00:00' GIT_COMMITTER_DATE='2026-10-11T09:00:00' \
+        git merge -q --no-ff -m "Merge branch 'feature/parser' into develop" feature/parser
+    git branch -q -d feature/parser
+    git switch -q master
+    git switch -q -c hotfix/divide
+    sed -i 's/return 0.0;/return b < 0.0 ? -1.0 : 1.0;/' calc.c
+    GIT_AUTHOR_NAME='Grace Hopper' GIT_AUTHOR_EMAIL='grace@example.org' \
+        commit_at '2026-10-12T14:45:00' 'calc: divide by zero gives the sign'
+    git switch -q master
+    printf '\nAn empty line quits.\n' >> README.md
+    commit_at '2026-10-13T08:20:00' 'README: how it quits'
+    cd - >/dev/null
+}
+
 setup_build ()
 {
     meson setup "$project/build" "$project" >/dev/null
@@ -79,6 +109,11 @@ join products p on p.id = o.product_id
 group by c.name, c.city
 order by total desc;
 SQL
+}
+
+setup_query_export ()
+{
+    setup_query
 }
 
 # clangd reads compile_commands.json of the build directory
@@ -130,8 +165,9 @@ for tape in $tapes; do
     # bash says how to use sudo in a home that never ran it
     touch "$work/home/.sudo_as_admin_successful"
     make_project
-    if command -v "setup_$tape" >/dev/null 2>&1; then
-        "setup_$tape"
+    setup=setup_$(printf %s "$tape" | tr - _)
+    if command -v "$setup" >/dev/null 2>&1; then
+        "$setup"
     fi
 
     echo "recording $tape"
