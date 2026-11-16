@@ -20,6 +20,7 @@ build trees.
 | **Ctrl-E** | The recent files of the project, the latest first |
 | **Alt-Shift-T** | Show the tree of the project, give it the focus, hide it |
 | **Alt-Shift-A** | Switch between a source and its header |
+| **Alt-F7** | Find a text in the files of the project |
 
 ## Finding a file, a line, a symbol
 
@@ -33,6 +34,16 @@ it lists the recent files. The same line goes further:
 | `:42` | line 42 of the file in front |
 | `@divi` | the functions, structures and other symbols of the project with these letters |
 | `calc@` | the symbols of `calc.c`, in their order; `calc@tw` those that match `tw` |
+
+## Finding a text
+
+**Alt-F7**, or **Project > Find in project**, looks for a text in the files of
+the project as it is typed: the lines that have it are listed, the file around
+the line of the cursor is shown under them, and Enter goes there. The word of
+the cursor is offered first. A text with no capital letter is found in any
+case; binary files and `.bluerig` are skipped.
+
+![Find in project from the menu Project: stack lists 33 lines with the file around the first, stack_pop narrows them to 6, and Enter goes to one of them](https://raw.githubusercontent.com/wiki/blue-panels/bluerig/assets/find.gif)
 
 ## The tree
 

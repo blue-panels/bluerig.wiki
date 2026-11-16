@@ -25,7 +25,7 @@ work=${TMPDIR:-/tmp}/bluerig-demos
 project=$work/home/calc
 
 tapes='overview syntax fold filter undo macros preview-markdown preview-json
-project build git debugger terminal skins nested'
+project build git debugger terminal skins nested find lsp query'
 
 [ $# -gt 0 ] && tapes=$*
 
@@ -67,6 +67,26 @@ setup_build ()
     meson setup "$project/build" "$project" >/dev/null
 }
 
+# a query of the database shop, whose tables a PostgreSQL on 127.0.0.1:55432
+# has: see the tape
+setup_query ()
+{
+    cat > "$project/shop.sql" <<'SQL'
+select c.name, c.city, count(*) as orders, sum(o.qty * p.price) as total
+from orders o
+join customers c on c.id = o.customer_id
+join products p on p.id = o.product_id
+group by c.name, c.city
+order by total desc;
+SQL
+}
+
+# clangd reads compile_commands.json of the build directory
+setup_lsp ()
+{
+    meson setup "$project/build" "$project" >/dev/null
+}
+
 setup_debugger ()
 {
     meson setup --buildtype=debug "$project/build" "$project" >/dev/null
@@ -95,6 +115,7 @@ for tape in $tapes; do
     cp "$src"/misc/syntax/*.syntax "$work/home/.local/share/bluerig/syntax/"
     cp "$src"/misc/skins/*.ini "$work/home/.local/share/bluerig/skins/"
     sed -e 's/^Home = home$/Home = home; ctrl-w/' -e 's/^End = end$/End = end; alt-x/' \
+        -e 's/^UserMenu = f11$/UserMenu = f11; alt-shift-y/' \
         "$src/misc/keymap.default.ini" > "$work/home/.config/bluerig/keymap.ini"
     # and the Lua runtime of the build, which runs the scripts of the editor
     if [ -f "$build/src/plugins/lua/mc-lua.so" ]; then

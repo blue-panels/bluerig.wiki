@@ -17,6 +17,8 @@
 - [Build](Build)
 - [Git](Git)
 - [Debugger](Debugger)
+- [Language servers](Language-servers)
+- [Queries](Queries)
 - [Terminal](Terminal)
 
 **Extending**

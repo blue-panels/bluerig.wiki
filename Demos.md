@@ -56,6 +56,20 @@ the syntax highlighting, and a list of words for the macro.
 | `terminal` | Ctrl-O, a command or two, hidden and shown again |
 | `nested` | A markdown file of fenced blocks, with languages inside them in turn |
 | `skins` | Six skins over the same windows |
+| `find` | Find in project from the menu, the list narrowed as it is typed |
+| `lsp` | `bluerig -D` with clangd: completion, a problem marked, Alt-, and Alt-. |
+| `query` | `bluerig -Q` on PostgreSQL: F5, `EXPLAIN` from the menu of the queries, the schema |
+
+The `query` tape needs a PostgreSQL on `127.0.0.1:55432`, user `tester`,
+password `secret`, with the database `shop` that `demos/fixtures/shop-db.sql`
+makes:
+
+```sh
+docker run -d --name bluerig-pg -p 127.0.0.1:55432:5432 \
+    -e POSTGRES_USER=tester -e POSTGRES_PASSWORD=secret postgres:16
+psql -h 127.0.0.1 -p 55432 -U tester -c 'create database shop'
+psql -h 127.0.0.1 -p 55432 -U tester -d shop -f demos/fixtures/shop-db.sql
+```
 
 ## Keys VHS cannot send
 
