@@ -1,6 +1,6 @@
 # bluerig
 
-**bluerig is a console text editor.** It runs full screen in any terminal, from
+**bluerig is a terminal IDE.** It runs full screen in any terminal, from
 the Linux console to tmux and a remote session over ssh, and it is at home
 with the keys of mcedit: F2 saves, F3 marks, F7 searches, F10 quits.
 
@@ -31,16 +31,19 @@ the text, and all of it still light enough to open a file in an instant.
 
 ## Getting it
 
-There are no releases yet: bluerig is built from source with meson. See
-[Installing](Installing).
+Packages for Debian, Ubuntu, Fedora, Arch and macOS come with every
+[release](https://github.com/blue-panels/bluerig/releases); there are also
+openSUSE Tumbleweed, a PPA for Ubuntu, a Homebrew tap and a Nix flake:
 
 ```sh
-git clone https://github.com/blue-panels/bluerig.git
-cd bluerig
-meson setup build
-meson compile -C build
-./build/src/bluerig file.c
+sudo zypper install bluerig bluerig-lua          # openSUSE Tumbleweed
+sudo add-apt-repository ppa:bluepanels/bluerig   # Ubuntu 24.04, 26.04
+brew install blue-panels/tap/bluerig             # macOS, Linux
+nix run github:blue-panels/bluerig               # Nix
 ```
+
+[Installing](Installing) has them all and the build from source. The site of
+the project is <https://blue-panels.github.io/bluerig/>.
 
 Coming from mcedit? [Coming from mcedit](Coming-from-mcedit) lists what stays
 the same and what is new.

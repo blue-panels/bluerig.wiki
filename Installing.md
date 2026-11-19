@@ -1,12 +1,32 @@
 # Installing
 
-There are no releases of bluerig yet. It is built from source with
-[meson](https://mesonbuild.com) (0.61 or newer) and ninja. The recipes for
-Debian and Ubuntu, Fedora, Arch and Gentoo packages are in
-[`packaging/`](https://github.com/blue-panels/bluerig/tree/master/packaging),
-and a release will build them from its tag.
+## Packages
 
-## Dependencies
+There are two packages: `bluerig`, and `bluerig-lua` with the Lua runtime and
+the editor scripts.
+
+| System | Command |
+|---|---|
+| openSUSE Tumbleweed | `sudo zypper install bluerig bluerig-lua` |
+| Ubuntu 24.04, 26.04 | `sudo add-apt-repository ppa:bluepanels/bluerig`, then `sudo apt install bluerig bluerig-lua` |
+| macOS, Linux (Homebrew) | `brew install blue-panels/tap/bluerig` |
+| Nix | `nix run github:blue-panels/bluerig`, or `nix profile install github:blue-panels/bluerig` |
+| Fedora | `sudo dnf copr enable smind/bluerig`, then `sudo dnf install bluerig bluerig-lua` |
+| Debian 13 | `sudo apt install ./bluerig{,-lua}_*debian13*_amd64.deb`, the files from the release |
+| Arch Linux | `sudo pacman -U ./bluerig{,-lua}-1*-x86_64.pkg.tar.zst`, the files from the release |
+
+Every [release](https://github.com/blue-panels/bluerig/releases) has `.deb`
+files for Debian 13 and Ubuntu 26.04 (amd64, arm64), `.rpm` for Fedora
+(x86_64, aarch64), `.pkg.tar.zst` for Arch, and a `.dmg` and `.pkg` for macOS
+on Apple Silicon. The recipes are in
+[`packaging/`](https://github.com/blue-panels/bluerig/tree/master/packaging).
+
+## From source
+
+bluerig is built with [meson](https://mesonbuild.com) (0.61 or newer) and
+ninja.
+
+### Dependencies
 
 Required: a C compiler, meson, ninja, pkg-config, gettext, GLib 2.58 or newer,
 and S-Lang or ncurses.
@@ -25,7 +45,7 @@ best), aspell or hunspell, gdb and git when they are there.
 | FreeBSD | `sudo pkg install meson ninja pkgconf gettext glib libslang2 libX11 lua54 check` |
 | macOS (Homebrew) | `brew install meson pkg-config gettext glib s-lang check` |
 
-## Build, test and run
+### Build, test and run
 
 The build happens in a directory of its own; the source tree stays clean.
 
@@ -42,7 +62,7 @@ just built rather than installed ones:
 meson devenv -C build bluerig file.c
 ```
 
-## Install
+### Install
 
 ```sh
 meson configure build --prefix=/usr --sysconfdir=/etc
@@ -56,7 +76,7 @@ by root. To install into your home directory without sudo, use
 `--prefix=$HOME/.local`. `sudo ninja -C build uninstall` removes what the last
 install put in place.
 
-## Build options
+### Build options
 
 `meson configure build` lists them. The ones you are most likely to want:
 
