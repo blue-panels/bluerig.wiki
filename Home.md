@@ -1,6 +1,9 @@
 # bluerig
 
-<img width="386" height="118" alt="logo" src="https://raw.githubusercontent.com/wiki/blue-panels/bluerig/assets/logo.png" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/blue-panels/bluerig/assets/logo.png">
+  <img width="386" height="118" alt="logo" src="https://raw.githubusercontent.com/wiki/blue-panels/bluerig/assets/logo-light.png">
+</picture>
 
 **bluerig is a terminal IDE.** It runs full screen in any terminal, from
 the Linux console to tmux and a remote session over ssh, and it is at home
