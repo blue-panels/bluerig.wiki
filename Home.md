@@ -1,5 +1,7 @@
 # bluerig
 
+<img width="386" height="118" alt="logo" src="https://github.com/user-attachments/assets/26435490-f199-40d2-b752-7d43014afaf5" />
+
 **bluerig is a terminal IDE.** It runs full screen in any terminal, from
 the Linux console to tmux and a remote session over ssh, and it is at home
 with the keys of mcedit: F2 saves, F3 marks, F7 searches, F10 quits.
